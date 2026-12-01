@@ -130,6 +130,7 @@ namespace libEDSsharp
 
                             if (totalsize != 0)
                             {
+                                bool extendedFrame = (TXCOB & 0x20000000U) != 0;
                                 UInt32 canId = TXCOB & (extendedFrame ? 0x1FFFFFFFU : 0x7FFU);
 
                                 file.Write(string.Format("<h2>PDO 0x{0:X3}</h2>", canId));
