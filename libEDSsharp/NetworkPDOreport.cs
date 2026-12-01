@@ -130,15 +130,25 @@ namespace libEDSsharp
 
                             if (totalsize != 0)
                             {
-                                file.Write(string.Format("<h2> PDO 0x{0:x3} <h2>", TXCOB));
+                                bool extendedFrame = (TXCOB & 0x20000000U) != 0;
+                                UInt32 canId = TXCOB & (extendedFrame ? 0x1FFFFFFFU : 0x7FFU);
+
+                                file.Write(string.Format("<h2>PDO 0x{0:X3}</h2>", canId));
                                 file.Write("<table><tr> <th>Parameter</th> <th>value</th> </tr>");
-                                file.Write(string.Format("<tr><td>{0}</td><td>0x{1:x3}</td></tr>", "COB", TXCOB));
+                                file.Write(string.Format("<tr><td>{0}</td><td>0x{1:X3}</td></tr>", "CAN ID", canId));
+                                file.Write(string.Format("<tr><td>{0}</td><td>0x{1:X8}</td></tr>", "COB-ID", TXCOB));
+                                file.Write(string.Format("<tr><td>{0}</td><td>{1}</td></tr>", "Frame format", extendedFrame ? "Extended" : "Standard"));
+                                file.Write(string.Format(
+                                    "<tr><td>{0}</td><td>{1}</td></tr>",
+                                    "Default status",
+                                    (TXCOB & 0x80000000U) == 0 ? "Enabled" : "Disabled"));
+                                
                                 file.Write(string.Format("<tr><td>{0}</td><td>0x{1:x}</td></tr>", "Type", type));
                                 file.Write(string.Format("<tr><td>{0}</td><td>0x{1:x} ({2})</td></tr>", "Inhibit", inhibit, inhibit));
                                 file.Write(string.Format("<tr><td>{0}</td><td>0x{1:x} ({2})</td></tr>", "Event timer", timer, timer));
                                 file.Write(string.Format("<tr><td>{0}</td><td>0x{1:x} ({2})</td></tr>", "Sync start", syncstart, syncstart));
                                 file.Write(string.Format("<tr><td>{0}</td><td>0x{1:x}</td></tr>", "PDO Size (Bytes)", totalsize / 8));
-
+                                file.Write("</table>");
 
                                 file.Write("<table class=\"pdomap\">");
                                 file.Write(string.Format("<tr><th>{0}</th><th>{1}</th><th>{2}</th><th>{3}</th><th>{4}</th><th>{5}</th></tr>", "Node", "Dev name", "OD Index", "Name", "Size", "Receivers"));
@@ -210,7 +220,7 @@ namespace libEDSsharp
                                                 {
                                                     bool nodeidpresent2;
                                                     UInt32 RXCOB = eds2.GetNodeID(kvp2.Value.Getsubobjectdefaultvalue(1), out nodeidpresent2);
-                                                    if (RXCOB == TXCOB)
+                                                    if ((RXCOB & 0x3FFFFFFFU) == (TXCOB & 0x3FFFFFFFU))
                                                     {
 
                                                         ODentry map2 = eds2.ods[(UInt16)(kvp2.Key + 0x200)];
