@@ -130,14 +130,12 @@ namespace libEDSsharp
 
                             if (totalsize != 0)
                             {
-                                bool extendedFrame = (TXCOB & 0x20000000U) != 0;
                                 UInt32 canId = TXCOB & (extendedFrame ? 0x1FFFFFFFU : 0x7FFU);
 
                                 file.Write(string.Format("<h2>PDO 0x{0:X3}</h2>", canId));
                                 file.Write("<table><tr> <th>Parameter</th> <th>value</th> </tr>");
                                 file.Write(string.Format("<tr><td>{0}</td><td>0x{1:X3}</td></tr>", "CAN ID", canId));
                                 file.Write(string.Format("<tr><td>{0}</td><td>0x{1:X8}</td></tr>", "COB-ID", TXCOB));
-                                file.Write(string.Format("<tr><td>{0}</td><td>{1}</td></tr>", "Frame format", extendedFrame ? "Extended" : "Standard"));
                                 file.Write(string.Format(
                                     "<tr><td>{0}</td><td>{1}</td></tr>",
                                     "Default status",
