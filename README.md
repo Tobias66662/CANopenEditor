@@ -178,17 +178,17 @@ Contributors
                 </a>
             </td>
             <td align="center">
-                <a href="https://github.com/JuPrgn">
-                    <img src="https://avatars.githubusercontent.com/u/20264907?v=4" width="100;" alt="JuPrgn"/>
-                    <br />
-                    <sub><b>JuPrgn</b></sub>
-                </a>
-            </td>
-            <td align="center">
                 <a href="https://github.com/Tobias66662">
                     <img src="https://avatars.githubusercontent.com/u/166487365?v=4" width="100;" alt="Tobias66662"/>
                     <br />
                     <sub><b>Tobias66662</b></sub>
+                </a>
+            </td>
+            <td align="center">
+                <a href="https://github.com/JuPrgn">
+                    <img src="https://avatars.githubusercontent.com/u/20264907?v=4" width="100;" alt="JuPrgn"/>
+                    <br />
+                    <sub><b>JuPrgn</b></sub>
                 </a>
             </td>
 		</tr>
